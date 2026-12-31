@@ -1,0 +1,18 @@
+--- a/dist/platform.js
++++ b/dist/platform.js
+@@ -111,8 +111,13 @@
+                         this.accessoryHandlers.set(device.device_id, handler);
+                     }
+                     else {
+-                        this.log.info(`Adding new accessory: ${device.device_name} [ID: ${device.device_id}]`);
+-                        const accessory = new this.api.platformAccessory(device.device_name, uuid);
++                        const rawName = typeof device.device_name === 'string' ? device.device_name.trim() : '';
++                        const fallbackBase = ['PP1', 'PP2', 'V2'].includes(String(device.product_code))
++                            ? 'Phyn Plus'
++                            : `Phyn ${device.product_code || 'Device'}`;
++                        const displayName = rawName || `${fallbackBase} ${String(device.device_id).slice(-4)}`;
++                        this.log.info(`Adding new accessory: ${displayName} [ID: ${device.device_id}]`);
++                        const accessory = new this.api.platformAccessory(displayName, uuid);
+                         accessory.context.device = device;
+                         const handler = new platformAccessory_1.PhynPlatformAccessory(this, accessory);
+                         this.accessoryHandlers.set(device.device_id, handler);

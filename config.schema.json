@@ -1,0 +1,124 @@
+{
+  "pluginAlias": "PhynPlatform",
+  "pluginType": "platform",
+  "customUi": true,
+  "customUiPath": "./homebridge-ui",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "phyn",
+        "required": true
+      },
+      "email": {
+        "title": "Email",
+        "type": "string",
+        "default": "John.Appleseed@gmail.com",
+        "required": true
+      },
+      "password": {
+        "title": "Password",
+        "type": "string",
+        "default": "ThisI$AT3rribl3Idea",
+        "required": true,
+        "x-schema-form": {
+          "type": "password"
+        }
+      },
+      "devices": {
+        "title": "Device Configuration",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "deviceId": {
+              "type": "string",
+              "title": "Device ID",
+              "required": true
+            },
+            "enabled": {
+              "title": "Enable Device",
+              "type": "boolean",
+              "default": true
+            },
+            "enableValve": {
+              "title": "Enable Valve",
+              "type": "boolean"
+            },
+            "enableLeakSensor": {
+              "title": "Enable Leak Sensor",
+              "type": "boolean"
+            },
+            "enableTemperatureSensor": {
+              "title": "Enable Temperature",
+              "type": "boolean"
+            },
+            "enableHumiditySensor": {
+              "title": "Enable Humidity",
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "temperatureUnit": {
+        "title": "Temperature Unit",
+        "type": "string",
+        "default": "F",
+        "oneOf": [
+          {
+            "title": "Fahrenheit",
+            "enum": [
+              "F"
+            ]
+          },
+          {
+            "title": "Celsius",
+            "enum": [
+              "C"
+            ]
+          }
+        ],
+        "description": "Select the temperature scale used by the API format. Most Phyn accounts operate in Fahrenheit natively."
+      },
+      "enableMqtt": {
+        "title": "Enable Live Streaming",
+        "type": "boolean",
+        "default": true,
+        "description": "Enable real-time telemetry instead of relying solely on HTTP polling. (Note: Only applies to Phyn Plus Gen 1 & Gen 2 devices)."
+      },
+      "pollingInterval": {
+        "title": "Polling Interval",
+        "type": "integer",
+        "default": 60000,
+        "minimum": 30000,
+        "description": "How often to poll the HTTP API for device updates in milliseconds. The minimum safe value is 30000ms."
+      },
+      "enableValve": {
+        "title": "Enable Valve Service",
+        "type": "boolean",
+        "default": true,
+        "description": "Expose the Valve service for Phyn Plus devices."
+      },
+      "enableLeakSensor": {
+        "title": "Enable Leak Sensor",
+        "type": "boolean",
+        "default": true,
+        "description": "Expose the Leak Sensor service."
+      },
+      "enableTemperatureSensor": {
+        "title": "Enable Temperature Sensor",
+        "type": "boolean",
+        "default": true,
+        "description": "Expose the Temperature Sensor service."
+      },
+      "enableHumiditySensor": {
+        "title": "Enable Humidity Sensor",
+        "type": "boolean",
+        "default": true,
+        "description": "Expose the Humidity Sensor service."
+      }
+    }
+  }
+}

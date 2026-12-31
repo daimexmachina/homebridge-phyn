@@ -1,0 +1,28 @@
+--- a/dist/platformAccessory.js
++++ b/dist/platformAccessory.js
+@@ -109,6 +109,11 @@
+                 throw new Error('Device missing ID context');
+             }
+             await this.platform.apiClient.setValveState(String(this.deviceConfig.device_id), desiredState);
++            if (this.valveService) {
++                const isOpen = desiredState === 'Open';
++                this.valveService.updateCharacteristic(this.platform.Characteristic.Active, isOpen ? 1 : 0);
++                this.valveService.updateCharacteristic(this.platform.Characteristic.InUse, isOpen ? 1 : 0);
++            }
+         }
+         catch (error) {
+             const msg = error instanceof Error ? error.message : String(error);
+@@ -128,10 +133,11 @@
+         // --- VALVE STATE ---
+         if (this.valveService && state.sov_status) {
+             // Map 'Partial' state to Open per expected API behaviour.
++            // InUse mirrors the valve state; the HTTP state endpoint's flow field is an
++            // aggregate ({mean,max,min,ts}) that can be many hours stale and has no .v.
+             const isOpen = state.sov_status.v === 'Open' || state.sov_status.v === 'Partial';
+             this.valveService.updateCharacteristic(this.platform.Characteristic.Active, isOpen ? 1 : 0);
+-            const flow = state.flow?.v || 0;
+-            this.valveService.updateCharacteristic(this.platform.Characteristic.InUse, flow > 0 ? 1 : 0);
++            this.valveService.updateCharacteristic(this.platform.Characteristic.InUse, isOpen ? 1 : 0);
+         }
+         // --- LEAK STATE ---  // Map leak characteristic alerts via dedicated Phyn API events instead of real-time flow properties to prevent false-positives.
+         // --- SENSORS ---

@@ -1,0 +1,77 @@
+{
+  "displayName": "Phyn",
+  "name": "homebridge-phyn",
+  "version": "1.0.0",
+  "description": "Homebridge plugin for Phyn water monitoring devices.",
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "config.schema.json",
+    "homebridge-ui"
+  ],
+  "scripts": {
+    "build": "rimraf dist && tsc",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run lint && npm test && npm run smoke",
+    "watch": "tsc -w",
+    "lint": "eslint src/**.ts",
+    "test": "NODE_OPTIONS='--no-warnings=Warning: Module type' c8 --reporter=text --reporter=lcov mocha --require ts-node/register --file test/setup.ts 'test/**/*.spec.ts' 'test/homebridge-ui/**/*.spec.ts'",
+    "smoke": "ts-node scripts/smoke.ts"
+  },
+  "engines": {
+    "node": ">=18.15.0",
+    "homebridge": "^1.8.0 || ^2.0.0-beta.0"
+  },
+  "peerDependencies": {
+    "hap-nodejs": "^0.14.0",
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "homebridge-platform",
+    "phyn",
+    "water",
+    "monitor",
+    "leak-detector"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "@homebridge/plugin-ui-utils": "^2.2.0",
+    "amazon-cognito-identity-js": "^6.3.16",
+    "mqtt": "^5.5.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.1",
+    "@eslint/js": "^9.39.3",
+    "@types/chai": "^4.3.14",
+    "@types/chai-as-promised": "^7.1.8",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.19.33",
+    "@types/sinon": "^17.0.3",
+    "@types/sinon-chai": "^4.0.0",
+    "axe-core": "^4.11.1",
+    "c8": "^10.1.3",
+    "chai": "^4.4.1",
+    "chai-as-promised": "^7.1.2",
+    "dotenv": "^17.3.1",
+    "eslint": "^9.39.3",
+    "homebridge": "^1.8.0",
+    "mocha": "^10.8.2",
+    "playwright": "^1.58.2",
+    "rimraf": "^6.1.3",
+    "sinon": "^17.0.1",
+    "sinon-chai": "^3.7.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5",
+    "typescript-eslint": "^8.56.0"
+  },
+  "overrides": {
+    "minimatch": "^10.2.1",
+    "glob": "^11.0.0",
+    "diff": "^8.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/daimexmachina/homebridge-phyn.git"
+  }
+}

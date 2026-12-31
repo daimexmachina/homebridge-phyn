@@ -1,0 +1,326 @@
+:root {
+  --phyn-blue: #283dcd;
+    --phyn-blue-hover: #1e2e99;
+    --phyn-blue-shadow: rgba(40, 61, 205, 0.3);
+  --phyn-dark: #121212;
+  --phyn-gray: #2C2C2E;
+  --text-primary: #111827;
+  --text-secondary: #6B7280;
+  --bg-primary: #F9FAFB;
+  --bg-secondary: #FFFFFF;
+  --border-color: #E5E7EB;
+  --input-bg: #FFFFFF;
+  --input-border: #E5E7EB;
+  --toggle-bg: #E5E7EB;
+}
+
+body.dark {
+  --text-primary: #F3F4F6;
+  --text-secondary: #9CA3AF;
+  --bg-primary: #121212;
+  --bg-secondary: #2C2C2E;
+  --border-color: #1F2937;
+  --input-bg: #121212;
+  --input-border: #374151;
+  --toggle-bg: #374151;
+}
+
+body.dark .dark-mode-blue-text-wrapper {
+  background-color: #F9FAFB;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  display: inline-block;
+}
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  transition: background-color 0.2s, color 0.2s;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .app-container {
+    padding: 2rem;
+  }
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.logo-container {
+  width: 5rem;
+  height: 5rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .logo-container {
+    width: 7rem;
+    height: 7rem;
+  }
+}
+
+.logo-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+.header-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.text-phyn {
+  color: var(--phyn-blue);
+}
+
+.header-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+}
+
+/* Sections */
+.section {
+  background-color: var(--bg-secondary);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  transition: all 0.2s;
+}
+
+.section:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 2rem;
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.section-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.75rem;
+  color: var(--phyn-blue);
+}
+
+/* Form Elements */
+.form-group {
+  margin-bottom: 1.25rem;
+  position: relative;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.form-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 1rem;
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--input-border);
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--phyn-blue);
+  box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--phyn-blue);
+}
+
+.form-input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.form-hint {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+/* Button */
+.btn-primary {
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--phyn-blue);
+  color: white;
+  font-weight: 500;
+  font-size: 1rem;
+  border: none;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--phyn-blue-hover);
+}
+
+.btn-primary:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--phyn-blue-shadow);
+}
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Spinner */
+.spinner {
+  margin-left: 0.5rem;
+  height: 1.25rem;
+  width: 1.25rem;
+  color: white;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Toggles */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background-color: var(--bg-primary);
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-bottom: 1.5rem;
+}
+
+.toggle-row:hover {
+  filter: brightness(0.95);
+}
+
+body.dark .toggle-row:hover {
+  filter: brightness(1.2);
+}
+
+.toggle-text-bold {
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.toggle-text-muted {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.device-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.toggle-switch-container {
+  position: relative;
+  display: inline-flex;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.toggle-track {
+  width: 2.75rem;
+  height: 1.5rem;
+  background-color: var(--toggle-bg);
+  border-radius: 9999px;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+
+.sr-only:focus+.toggle-track {
+  box-shadow: 0 0 0 4px rgba(10, 116, 218, 0.2);
+}
+
+.sr-only:checked+.toggle-track {
+  background-color: var(--phyn-blue);
+}
+
+.toggle-thumb {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  background-color: white;
+  border: 1px solid var(--border-color);
+  border-radius: 9999px;
+  height: 1.25rem;
+  width: 1.25rem;
+  transition: transform 0.2s;
+}
+
+.sr-only:checked+.toggle-track .toggle-thumb {
+  transform: translateX(100%);
+  border-color: white;
+}
