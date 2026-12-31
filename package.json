@@ -3,6 +3,7 @@
   "name": "homebridge-phyn",
   "version": "1.0.0",
   "description": "Homebridge plugin for Phyn water monitoring devices.",
+  "author": "Patrick Kettner (https://github.com/patrickkettner)",
   "main": "dist/index.js",
   "files": [
     "dist",

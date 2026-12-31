@@ -1,9 +1,12 @@
 # Patched fork notes
 
+Original package: [`homebridge-phyn`](https://www.npmjs.com/package/homebridge-phyn)
+`1.0.0` by [Patrick Kettner (@patrickkettner)](https://github.com/patrickkettner).
+
 This repository is a source snapshot of the npm package `homebridge-phyn@1.0.0`
-(publisher: patrickkettner) with two bug fixes applied to the published `dist/`
-JavaScript. The npm tarball does not include the original TypeScript sources or
-tests, so the patches are against the shipped `dist/` files.
+with two bug fixes applied to the published `dist/` JavaScript. The npm tarball
+does not include the original TypeScript sources or tests, so the patches are
+against the shipped `dist/` files.
 
 ## Fix 1: missing `device_name` crashes discovery
 

@@ -1,11 +1,19 @@
 # Homebridge Phyn
 
-> **Patched fork:** this snapshot of `homebridge-phyn@1.0.0` https://www.npmjs.com/package/homebridge-phyn includes two fixes —
-> a fallback name for Phyn API devices with no `device_name`, and a valve
-> `InUse` fix so Apple Home shows `Running` instead of `Starting`. See
-> [FORK_NOTES.md](FORK_NOTES.md) and `patches/`.
+> **Patched fork** of [homebridge-phyn](https://www.npmjs.com/package/homebridge-phyn) `1.0.0`,
+> originally by [Patrick Kettner (@patrickkettner)](https://github.com/patrickkettner).
+> This snapshot includes two fixes: a fallback name for Phyn API devices with
+> no `device_name`, and a valve `InUse` fix so Apple Home shows `Running`
+> instead of `Starting`. See [FORK_NOTES.md](FORK_NOTES.md) and `patches/`.
 
 A [Homebridge](https://homebridge.io) plugin for [Phyn](https://phyn.com) Smart Water Assistant and Phyn Plus devices. Exposes your water monitors to Apple Home with real-time state updates.
+
+## Credits
+
+Original `homebridge-phyn` package and code by Patrick Kettner
+([@patrickkettner](https://github.com/patrickkettner)), published on npm as
+[`homebridge-phyn`](https://www.npmjs.com/package/homebridge-phyn). This fork
+adds the two fixes documented in [FORK_NOTES.md](FORK_NOTES.md).
 
 ## For Users
 
