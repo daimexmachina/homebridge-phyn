@@ -74,3 +74,11 @@ patch -p1 < /path/to/patches/homebridge-phyn-valve-inuse-fix.patch
 
 Then restart Homebridge. Note that reinstalling or updating the plugin through
 npm will overwrite the patched `dist/` files.
+
+## Package metadata
+
+The original npm `package.json` declared build/test scripts and devDependencies
+that depend on `src/` and `test/`, which the npm tarball does not ship. Those
+scripts are omitted here (and `prepare` is not defined) so installing directly
+from GitHub with `npm install github:daimexmachina/homebridge-phyn` works
+without attempting a TypeScript build.

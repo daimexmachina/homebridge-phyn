@@ -5,18 +5,37 @@
 > `InUse` fix so Apple Home shows `Running` instead of `Starting`. See
 > [FORK_NOTES.md](FORK_NOTES.md) and `patches/`.
 
-[![verified-by-homebridge](https://badgen.net/badge/homebridge/verified/purple)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins)
-[![Test Coverage](https://img.shields.io/badge/Coverage-100%25-brightgreen.svg)]()
-
 A [Homebridge](https://homebridge.io) plugin for [Phyn](https://phyn.com) Smart Water Assistant and Phyn Plus devices. Exposes your water monitors to Apple Home with real-time state updates.
 
 ## For Users
 
 ### Installation
 
-```bash
-npm install -g homebridge-phyn
+Install this patched fork from GitHub rather than the npm registry — the
+`homebridge-phyn` package on npm is the original unpatched 1.0.0 release.
+
+In the Homebridge UI: **Plugins → Install** and enter the repository URL:
+
 ```
+https://github.com/daimexmachina/homebridge-phyn
+```
+
+Or from the Homebridge storage directory (for example `/var/lib/homebridge`):
+
+```bash
+npm install github:daimexmachina/homebridge-phyn
+```
+
+Alternatively, if you already have `homebridge-phyn@1.0.0` installed from npm,
+apply the two patches in `patches/` to its `dist/` files:
+
+```bash
+cd node_modules/homebridge-phyn
+patch -p1 < /path/to/patches/homebridge-phyn-displayname-fix.patch
+patch -p1 < /path/to/patches/homebridge-phyn-valve-inuse-fix.patch
+```
+
+Then restart Homebridge. See [FORK_NOTES.md](FORK_NOTES.md) for details.
 
 ### Configuration
 We highly recommend configuring this plugin using the **[Homebridge Config UI X](https://github.com/oznu/homebridge-config-ui-x)** interface.
