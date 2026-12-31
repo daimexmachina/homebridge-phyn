@@ -1,6 +1,6 @@
 # Homebridge Phyn
 
-> **Patched fork:** this snapshot of `homebridge-phyn@1.0.0` includes two fixes —
+> **Patched fork:** this snapshot of `homebridge-phyn@1.0.0` https://www.npmjs.com/package/homebridge-phyn includes two fixes —
 > a fallback name for Phyn API devices with no `device_name`, and a valve
 > `InUse` fix so Apple Home shows `Running` instead of `Starting`. See
 > [FORK_NOTES.md](FORK_NOTES.md) and `patches/`.
